@@ -31,6 +31,7 @@ h2{font-size:28px;line-height:1.1;font-weight:600;margin:.5em 0 .2em}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mid)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
 #noMsg{font-weight:600;min-height:2.8em}
+#no{background:#ff5d8f;color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);z-index:50}
 .btn:focus-visible,input:focus-visible,.opt:focus-visible,.day:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .foot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;padding-top:12px}
@@ -382,10 +383,14 @@ $('#open').onclick = ()=>{ st.her = HER; go(1); };
 /* ---- Үгүй товч зугтана ---- */
 const noTexts=['Хмм, сонин л юм...','Дохио алдагдсан бололтой :)','Нөгөө товчийг дарах уу?','Зүрх минь дахиад асуу гэнээ.','Итгэлтэй байна уу?','Нээрээ юу?'];
 let lastNo=-1;
-function dodge(e){ if(e) e.preventDefault();
+function dodge(e){ if(e) e.preventDefault(); const no=$('#no');
+  no.style.position='fixed';
+  no.style.left = (16 + Math.random()*Math.max(0, innerWidth-no.offsetWidth-32))+'px';
+  no.style.top = (16 + Math.random()*Math.max(0, innerHeight-no.offsetHeight-32))+'px';
   let k; do { k=Math.floor(Math.random()*noTexts.length); } while(k===lastNo);
   lastNo=k; $('#noMsg').textContent = noTexts[k];
 }
+$('#no').addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') dodge(); });
 $('#no').addEventListener('click', dodge);
 $('#yes').onclick = ()=>{ $('#no').style.display='none'; $('#pair').textContent = `${st.her.toUpperCase()} + ${ME.toUpperCase()}`; go(2); };
 $('#play').onclick = ()=>go(4);
