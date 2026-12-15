@@ -473,7 +473,7 @@ $('#copy').onclick=async()=>{ const txt=msg(); let ok=false;
   if(!ok) ok=fallbackCopy(txt);
   if(ok){ $('#copied').textContent='Хуулагдлаа! Одоо Messenger дээр надад буулгаад явуулаарай ♥'; $('#manual').hidden=true; }
   else { $('#copied').textContent='Доорх бичгийг удаан дарж хуулаад надад явуулаарай ♥'; const m=$('#manual'); m.value=txt; m.hidden=false; m.focus(); m.select(); } };
-$('#again').onclick=()=>{ nc=0; ys=1; const no=$('#no'); no.style.cssText=''; $('#yes').style.transform=''; $('#noMsg').innerHTML='&nbsp;'; go(0); };
+$('#again').onclick=()=>{ lastNo=-1; const no=$('#no'); no.style.cssText=''; $('#yes').style.transform=''; $('#noMsg').innerHTML='&nbsp;'; go(0); };
 }
 </script>
 </body>
