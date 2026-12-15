@@ -30,7 +30,6 @@ h2{font-size:28px;line-height:1.1;font-weight:600;margin:.5em 0 .2em}
 .btn{background:var(--ink);color:var(--lt);border:0;padding:12px 22px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 var(--mid);transition:transform .1s}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mid)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
-#no{background:#ff5d8f;color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);z-index:50}
 #noMsg{font-weight:600;min-height:2.8em}
 .btn:focus-visible,input:focus-visible,.opt:focus-visible,.day:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -62,7 +61,7 @@ input[type=text]{width:100%;background:var(--lt);border:2px solid var(--ink);pad
   <h1>Надтай болзоонд явах уу?</h1>
   <div class="hearts pulse">♥</div>
   <p class="c sub" id="noMsg">&nbsp;</p>
-  <div class="row" id="yn" style="position:relative;min-height:110px;align-items:center">
+  <div class="row" id="yn" style="position:relative;align-items:center">
     <button class="btn" id="yes">Тийм ♥</button>
     <button class="btn ghost" id="no">Үгүй</button>
   </div>
@@ -381,16 +380,12 @@ const HER = 'Анужин';
 $('#open').onclick = ()=>{ st.her = HER; go(1); };
 
 /* ---- Үгүй товч зугтана ---- */
-const noTexts=['Итгэлтэй байна уу?','Зүрх минь ахиад асуу гэнээ.','Дахиад нэг бодоод үз дээ...','Тийм товч томорсоор л байна шүү.','Энэ товч ажиллахгүй байх шиг байна :)','За за, Тийм дээр дар даа ♥'];
-let nc=0, ys=1;
-function dodge(e){ if(e) e.preventDefault(); const no=$('#no'), box=$('#yn');
-  no.style.position='fixed';
-  no.style.left = (16 + Math.random()*Math.max(0, innerWidth-no.offsetWidth-32))+'px';
-  no.style.top = (16 + Math.random()*Math.max(0, innerHeight-no.offsetHeight-32))+'px';
-  $('#noMsg').textContent = noTexts[Math.min(nc++, noTexts.length-1)];
-  ys = Math.min(ys+.15, 1.9); $('#yes').style.transform=`scale(${ys})`;
+const noTexts=['Хмм, сонин л юм...','Дохио алдагдсан бололтой :)','Нөгөө товчийг дарах уу?','Зүрх минь дахиад асуу гэнээ.','Итгэлтэй байна уу?','Нээрээ юу?'];
+let lastNo=-1;
+function dodge(e){ if(e) e.preventDefault();
+  let k; do { k=Math.floor(Math.random()*noTexts.length); } while(k===lastNo);
+  lastNo=k; $('#noMsg').textContent = noTexts[k];
 }
-$('#no').addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') dodge(); });
 $('#no').addEventListener('click', dodge);
 $('#yes').onclick = ()=>{ $('#no').style.display='none'; $('#pair').textContent = `${st.her.toUpperCase()} + ${ME.toUpperCase()}`; go(2); };
 $('#play').onclick = ()=>go(4);
