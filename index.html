@@ -423,7 +423,7 @@ gc.addEventListener('pointerdown',e=>{ if(!run) return; const r=gc.getBoundingCl
 });
 
 /* ---- 1/3 Юу хийх ---- */
-const OPTS=['Кофе уух ярилцах','Хамт оройн хоол идэх','Хамт кино үзэх','Нар жаргахыг харан алхах','Амттан идэх'];
+const OPTS=['Кофе уух ярилцах','Хамт оройн хоол идэх','Амттан идэх'];
 $('#opts').innerHTML = OPTS.map((o,i)=>`<button class="opt${i===0?' sel':''}" data-i="${i}"><span>0${i+1}</span>${o}</button>`).join('');
 st.what=OPTS[0];
 $('#opts').onclick=e=>{ const b=e.target.closest('.opt'); if(!b) return; document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b)); st.what=OPTS[b.dataset.i]; $('#what').value=''; };
