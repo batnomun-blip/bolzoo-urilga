@@ -169,6 +169,7 @@ input[type=text]{width:100%;background:var(--lt);border:2px solid var(--ink);pad
   <label for="where" style="font-size:14px">Нэр эсвэл хаяг</label>
   <input type="text" id="where" maxlength="70" placeholder="Чиний дуртай тэр газар...">
   <div style="text-align:right;font-size:13px" id="wc">0/70</div>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" id="letme">Табаши сонгоорой ♥</button></div>
   <div class="foot"><button class="btn ghost" data-go="7">◀ Буцах</button><button class="btn" id="n8">Болзоогоо товлох ▶</button></div>
 </section>
 
@@ -461,6 +462,7 @@ cal();
 /* ---- 3/3 Хаана ---- */
 $('#where').oninput=e=>$('#wc').textContent=`${e.target.value.length}/70`;
 $('#n8').onclick=()=>{ st.where=$('#where').value.trim() || 'Чиний сонгосон газар'; go(9); };
+$('#letme').onclick=()=>{ st.where='Табаши сонгоно ♥'; go(9); };
 
 /* ---- Захидал ---- */
 const fd=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
