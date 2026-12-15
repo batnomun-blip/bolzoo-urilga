@@ -438,7 +438,7 @@ $('#what').oninput=e=>{ const v=e.target.value.trim(); document.querySelectorAll
 $('#n6').onclick=()=>{ const v=$('#what').value.trim(); if(v) st.what=v; go(7); };
 
 /* ---- 2/3 Хэзээ ---- */
-const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const now=new Date(), today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()), EARLY=new Date(2026,11,20), today=today0<EARLY?EARLY:today0;
 let vy=today.getFullYear(), vm=today.getMonth();
 st.date=today;
 function cal(){
