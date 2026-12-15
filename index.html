@@ -30,6 +30,8 @@ h2{font-size:28px;line-height:1.1;font-weight:600;margin:.5em 0 .2em}
 .btn{background:var(--ink);color:var(--lt);border:0;padding:12px 22px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 var(--mid);transition:transform .1s}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mid)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+#no{background:var(--lt);z-index:2}
+#noMsg{font-weight:600;min-height:2.8em}
 .btn:focus-visible,input:focus-visible,.opt:focus-visible,.day:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .foot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;padding-top:12px}
@@ -60,7 +62,7 @@ input[type=text]{width:100%;background:var(--lt);border:2px solid var(--ink);pad
   <h1>Надтай болзоонд явах уу?</h1>
   <div class="hearts pulse">♥</div>
   <p class="c sub" id="noMsg">&nbsp;</p>
-  <div class="row" id="yn" style="position:relative;min-height:110px;align-items:center">
+  <div class="row" id="yn" style="position:relative;min-height:170px;align-items:center">
     <button class="btn" id="yes">Тийм ♥</button>
     <button class="btn ghost" id="no">Үгүй</button>
   </div>
@@ -381,10 +383,10 @@ $('#open').onclick = ()=>{ st.her = HER; go(1); };
 /* ---- Үгүй товч зугтана ---- */
 const noTexts=['Итгэлтэй байна уу?','Зүрх минь ахиад асуу гэнээ.','Дахиад нэг бодоод үз дээ...','Тийм товч томорсоор л байна шүү.','Энэ товч ажиллахгүй байх шиг байна :)','За за, Тийм дээр дар даа ♥'];
 let nc=0, ys=1;
-function dodge(e){ if(e) e.preventDefault(); const no=$('#no'), box=$('#yn').getBoundingClientRect();
-  no.style.position='fixed';
-  no.style.left = (16 + Math.random()*(innerWidth-no.offsetWidth-32))+'px';
-  no.style.top = (box.top - 120 + Math.random()*260)+'px';
+function dodge(e){ if(e) e.preventDefault(); const no=$('#no'), box=$('#yn');
+  no.style.position='absolute';
+  no.style.left = (Math.random()*Math.max(0, box.clientWidth-no.offsetWidth))+'px';
+  no.style.top = (Math.random()*Math.max(0, box.clientHeight-no.offsetHeight))+'px';
   $('#noMsg').textContent = noTexts[Math.min(nc++, noTexts.length-1)];
   ys = Math.min(ys+.15, 1.9); $('#yes').style.transform=`scale(${ys})`;
 }
